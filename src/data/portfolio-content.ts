@@ -1171,8 +1171,8 @@ export const EDUCATION = [
       pt: 'Bacharelado em Engenharia da Computação',
     },
     period: {
-      en: 'Completed Dec 2026 · Ceremony Feb 2027',
-      pt: 'Concluído Dez 2026 · Colação Fev 2027',
+      en: 'Completed Dec 2026',
+      pt: 'Concluído Dez 2026',
     },
   },
   {
