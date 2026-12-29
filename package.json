@@ -1,0 +1,17 @@
+{
+  "name": "kevengustavo-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Keven Gomes — Data Engineer & Analytics Engineer Portfolio (GitHub Pages)",
+  "scripts": {
+    "sync:github": "node scripts/fetch-github-data.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/fetch-github-data.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.7.0"
+  }
+}

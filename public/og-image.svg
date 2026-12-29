@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#070B14"/>
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#111A2E" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow1" cx="15%" cy="10%" r="45%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="88%" cy="18%" r="40%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <rect width="1200" height="6" fill="#38BDF8"/>
+
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="#0E1525" stroke="#1F2B44" stroke-width="2"/>
+
+  <rect x="92" y="92" width="445" height="40" rx="20" fill="#0D2824" stroke="#1F6F54" stroke-width="1.5"/>
+  <text x="114" y="118" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700" letter-spacing="1.2">DATA ENGINEER &amp; ANALYTICS ENGINEER</text>
+
+  <text x="92" y="210" fill="#F8FAFC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.5">Keven Gomes</text>
+  <text x="92" y="262" fill="#38BDF8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="700">Snowflake • dbt • Airflow • AWS • PostgreSQL HA • SQL • Python</text>
+  <text x="92" y="308" fill="#9FB0C7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="400">Resilient cloud ELT platforms, dimensional modeling &amp; high-availability databases.</text>
+
+  <!-- KPI 1 -->
+  <rect x="92" y="352" width="322" height="114" rx="14" fill="#131C31" stroke="#243352" stroke-width="1.5"/>
+  <text x="116" y="398" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" font-weight="700">99.99%+ Uptime</text>
+  <text x="116" y="436" fill="#9FB0C7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17">200+ retail stores (HAProxy / Docker)</text>
+
+  <!-- KPI 2 -->
+  <rect x="439" y="352" width="322" height="114" rx="14" fill="#131C31" stroke="#243352" stroke-width="1.5"/>
+  <text x="463" y="398" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" font-weight="700">-90% ETL Time</text>
+  <text x="463" y="436" fill="#9FB0C7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17">SAP ERP automation (Python / SQL)</text>
+
+  <!-- KPI 3 -->
+  <rect x="786" y="352" width="322" height="114" rx="14" fill="#131C31" stroke="#243352" stroke-width="1.5"/>
+  <text x="810" y="398" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" font-weight="700">RPO=0 | 26.08s</text>
+  <text x="810" y="436" fill="#9FB0C7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17">PostgreSQL 16 Chaos Failover Lab</text>
+
+  <line x1="92" y1="504" x2="1108" y2="504" stroke="#1F2B44" stroke-width="1.5"/>
+  <text x="92" y="544" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="21" font-weight="700">kevengustavo.github.io</text>
+  <text x="646" y="544" fill="#9FB0C7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="19">São Luís, Brazil (UTC-3) • English C1</text>
+</svg>

@@ -1,0 +1,121 @@
+---
+import { PROFILE } from '../data/portfolio-content';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${PROFILE.name} — Data Engineer & Analytics Engineer`,
+  description = 'Data Engineer & Analytics Engineer specializing in Snowflake, dbt, Apache Airflow, AWS, PostgreSQL High Availability, SQL & Python. Cloud ELT architectures, engineering case studies, and technical consulting.',
+} = Astro.props;
+
+const canonicalUrl = `${PROFILE.siteUrl}/`;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: PROFILE.fullName,
+  alternateName: PROFILE.name,
+  jobTitle: 'Data Engineer & Analytics Engineer',
+  description,
+  url: canonicalUrl,
+  email: `mailto:${PROFILE.email}`,
+  image: `${PROFILE.siteUrl}/og-image.png`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'São Luís',
+    addressRegion: 'MA',
+    addressCountry: 'BR',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Universidade Federal do Maranhão (UFMA)',
+  },
+  sameAs: [PROFILE.githubUrl, PROFILE.linkedinUrl],
+  knowsAbout: [
+    'Data Engineering',
+    'Analytics Engineering',
+    'Snowflake',
+    'dbt Core',
+    'Apache Airflow',
+    'PostgreSQL High Availability',
+    'SQL',
+    'Python',
+    'Amazon Web Services (AWS)',
+    'Microsoft Azure',
+    'Google Cloud Platform (BigQuery)',
+    'Terraform',
+    'Docker',
+    'Data Quality',
+    'FinOps',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var savedScheme = localStorage.getItem('color-scheme');
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme || 'light dark';
+      } catch (e) {}
+    </script>
+    <script is:inline>
+      try {
+        var savedLang = localStorage.getItem('portfolio-lang');
+        if (savedLang === 'pt' || savedLang === 'en') {
+          document.documentElement.lang = savedLang;
+          document.documentElement.dataset.lang = savedLang;
+        } else {
+          document.documentElement.dataset.lang = 'en';
+        }
+      } catch (e) {
+        document.documentElement.dataset.lang = 'en';
+      }
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={PROFILE.fullName} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${PROFILE.siteUrl}/og-image.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${PROFILE.siteUrl}/og-image.png`} />
+
+    <!-- Preconnect fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: Schema.org Person -->
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

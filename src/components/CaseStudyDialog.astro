@@ -1,0 +1,178 @@
+---
+import type { ProjectCase } from '../data/portfolio-content';
+import { UI_COPY } from '../data/portfolio-content';
+import ArchitectureDiagram from './ArchitectureDiagram.astro';
+
+interface Props {
+  cases: ProjectCase[];
+}
+
+const { cases } = Astro.props;
+---
+
+{cases.map((item) => (
+  <dialog
+    id={`case-dialog-${item.id}`}
+    class="case-dialog"
+    closedby="any"
+    aria-labelledby={`case-dialog-title-${item.id}`}
+  >
+    <div class="case-dialog__shell">
+      <div class="case-dialog__header">
+        <div>
+          <p class="eyebrow eyebrow--compact">
+            <span data-lang="en">{item.categoryLabel.en}</span>
+            <span data-lang="pt" hidden>{item.categoryLabel.pt}</span>
+          </p>
+          <h1 id={`case-dialog-title-${item.id}`} class="case-dialog__title">
+            <span data-lang="en">{item.title.en}</span>
+            <span data-lang="pt" hidden>{item.title.pt}</span>
+          </h1>
+        </div>
+        <form method="dialog">
+          <button
+            type="submit"
+            class="icon-btn"
+            aria-label={`Close ${item.title.en}`}
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="case-dialog__meta">
+        <div class="metric-pill">
+          <span class="metric-pill__val">{item.headlineMetric}</span>
+          <span class="metric-pill__lbl">
+            <span data-lang="en">{item.headlineMetricLabel.en}</span>
+            <span data-lang="pt" hidden>{item.headlineMetricLabel.pt}</span>
+          </span>
+        </div>
+        <div class="role-pill">
+          <span data-lang="en">{item.role.en}</span>
+          <span data-lang="pt" hidden>{item.role.pt}</span>
+        </div>
+      </div>
+
+      <div class="case-dialog__body">
+        <section class="dialog-block">
+          <h2>
+            <span data-lang="en">{UI_COPY.dialog.architecture.en}</span>
+            <span data-lang="pt" hidden>{UI_COPY.dialog.architecture.pt}</span>
+          </h2>
+          <ArchitectureDiagram stages={item.stages} />
+        </section>
+
+        <div class="dialog-two-col">
+          <section class="dialog-block">
+            <h2>
+              <span data-lang="en">{UI_COPY.dialog.problem.en}</span>
+              <span data-lang="pt" hidden>{UI_COPY.dialog.problem.pt}</span>
+            </h2>
+            <p>
+              <span data-lang="en">{item.problem.en}</span>
+              <span data-lang="pt" hidden>{item.problem.pt}</span>
+            </p>
+          </section>
+
+          <section class="dialog-block">
+            <h2>
+              <span data-lang="en">{UI_COPY.dialog.constraints.en}</span>
+              <span data-lang="pt" hidden>{UI_COPY.dialog.constraints.pt}</span>
+            </h2>
+            <p>
+              <span data-lang="en">{item.constraints.en}</span>
+              <span data-lang="pt" hidden>{item.constraints.pt}</span>
+            </p>
+          </section>
+        </div>
+
+        <section class="dialog-block">
+          <h2>
+            <span data-lang="en">{UI_COPY.dialog.decisions.en}</span>
+            <span data-lang="pt" hidden>{UI_COPY.dialog.decisions.pt}</span>
+          </h2>
+          <ul class="adr-list">
+            {item.decisions.map((adr) => (
+              <li class="adr-item">
+                <h3>
+                  <span data-lang="en">{adr.title.en}</span>
+                  <span data-lang="pt" hidden>{adr.title.pt}</span>
+                </h3>
+                <p>
+                  <span data-lang="en">{adr.detail.en}</span>
+                  <span data-lang="pt" hidden>{adr.detail.pt}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div class="dialog-two-col">
+          <section class="dialog-block">
+            <h2>
+              <span data-lang="en">{UI_COPY.dialog.results.en}</span>
+              <span data-lang="pt" hidden>{UI_COPY.dialog.results.pt}</span>
+            </h2>
+            <ul class="check-list">
+              {item.results.map((res) => (
+                <li>
+                  <span data-lang="en">{res.en}</span>
+                  <span data-lang="pt" hidden>{res.pt}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="dialog-block">
+            <h2>
+              <span data-lang="en">{UI_COPY.dialog.repro.en}</span>
+              <span data-lang="pt" hidden>{UI_COPY.dialog.repro.pt}</span>
+            </h2>
+            <p>
+              <span data-lang="en">{item.reproducibility.en}</span>
+              <span data-lang="pt" hidden>{item.reproducibility.pt}</span>
+            </p>
+            <ul class="tag-list" role="list">
+              {item.stack.map((tech) => (
+                <li class="tag">{tech}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="case-dialog__footer">
+        <div class="dialog-actions">
+          <a href={item.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+            <span data-lang="en">{UI_COPY.buttons.viewRepo.en}</span>
+            <span data-lang="pt" hidden>{UI_COPY.buttons.viewRepo.pt}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          {item.liveUrl && (
+            <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" class="btn btn--emerald">
+              <span data-lang="en">{UI_COPY.buttons.liveDemo.en}</span>
+              <span data-lang="pt" hidden>{UI_COPY.buttons.liveDemo.pt}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {item.pdfCard && (
+            <a href={item.pdfCard} target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+              <span data-lang="en">{UI_COPY.buttons.pdfBrief.en}</span>
+              <span data-lang="pt" hidden>{UI_COPY.buttons.pdfBrief.pt}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn btn--subtle">
+            <span data-lang="en">{UI_COPY.buttons.close.en}</span>
+            <span data-lang="pt" hidden>{UI_COPY.buttons.close.pt}</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+))}

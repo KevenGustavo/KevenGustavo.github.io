@@ -1,0 +1,34 @@
+---
+import type { ArchitectureStage } from '../data/portfolio-content';
+
+interface Props {
+  stages: ArchitectureStage[];
+  compact?: boolean;
+}
+
+const { stages, compact = false } = Astro.props;
+---
+
+<div class:list={['arch-flow', { 'arch-flow--compact': compact }]} role="list" aria-label="Architecture data flow">
+  {stages.map((stage, idx) => (
+    <div class="arch-step-wrap" role="listitem">
+      <div class:list={['arch-node', `arch-node--${stage.accent ?? 'cyan'}`]}>
+        <span class="arch-node__label">{compact ? `${idx + 1}. ${stage.label}` : stage.label}</span>
+        <strong class="arch-node__tech">{stage.tech}</strong>
+        {!compact && (
+          <span class="arch-node__detail">
+            <span data-lang="en">{stage.detail.en}</span>
+            <span data-lang="pt" hidden>{stage.detail.pt}</span>
+          </span>
+        )}
+      </div>
+      {!compact && idx < stages.length - 1 && (
+        <span class="arch-arrow" aria-hidden="true">
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+            <path d="M1 7H16M11 2L16 7L11 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      )}
+    </div>
+  ))}
+</div>

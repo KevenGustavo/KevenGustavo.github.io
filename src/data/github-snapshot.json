@@ -1,0 +1,217 @@
+{
+  "syncedAt": "2026-12-29T13:47:22.590Z",
+  "source": "github-rest-api",
+  "profile": {
+    "login": "KevenGustavo",
+    "name": "Keven Gomes",
+    "publicRepos": 24,
+    "followers": 4,
+    "avatarUrl": "https://avatars.githubusercontent.com/u/62486305?v=4",
+    "htmlUrl": "https://github.com/KevenGustavo"
+  },
+  "topLanguages": [
+    {
+      "name": "Python",
+      "count": 9
+    },
+    {
+      "name": "Java",
+      "count": 4
+    },
+    {
+      "name": "Jupyter Notebook",
+      "count": 3
+    },
+    {
+      "name": "Elixir",
+      "count": 1
+    },
+    {
+      "name": "Clojure",
+      "count": 1
+    },
+    {
+      "name": "Haskell",
+      "count": 1
+    }
+  ],
+  "repositories": {
+    "mds-mongodb-dbt-project": {
+      "name": "mds-mongodb-dbt-project",
+      "url": "https://github.com/KevenGustavo/mds-mongodb-dbt-project",
+      "homepage": "",
+      "description": "End-to-end e-commerce ELT pipeline (Modern Data Stack). Ingests nested JSON from MongoDB to PostgreSQL via Python & Apache Airflow (Cosmos), modeled and tested with dbt Core (Medallion & Star Schema) and Metabase.",
+      "language": "Python",
+      "topics": [
+        "apache-airflow",
+        "data-engineering",
+        "data-engineering-pipeline",
+        "data-engineering-team",
+        "dbt",
+        "docker",
+        "elt",
+        "metabase",
+        "modern-data-stack",
+        "mongodb",
+        "postgresql"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-07-14T14:33:29Z",
+      "updatedAt": "2026-12-26T15:00:45Z"
+    },
+    "postgres-ha-auto-failover-lab": {
+      "name": "postgres-ha-auto-failover-lab",
+      "url": "https://github.com/KevenGustavo/postgres-ha-auto-failover-lab",
+      "homepage": "",
+      "description": "Zero-data-loss distributed PostgreSQL 16 HA cluster with Patroni, etcd, HAProxy & Docker. Validated via a multithreaded Python SRE chaos suite proving RPO = 0 and 26.08s auto-failover.",
+      "language": "Python",
+      "topics": [
+        "chaos-engineering",
+        "distributed-systems",
+        "docker-compose",
+        "etcd",
+        "failover",
+        "haproxy",
+        "high-availability",
+        "patroni",
+        "postgresql",
+        "sre"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-06-23T13:41:55Z",
+      "updatedAt": "2026-12-26T15:00:44Z"
+    },
+    "data-warehouse-project": {
+      "name": "data-warehouse-project",
+      "url": "https://github.com/KevenGustavo/data-warehouse-project",
+      "homepage": "",
+      "description": "An automated Enterprise Data Warehouse built from scratch. Implements Medallion Architecture (Bronze, Silver, Gold), Star Schema modeling, and a Python-driven ETL pipeline using SQL Server and Docker.",
+      "language": "TSQL",
+      "topics": [
+        "data-engineering",
+        "data-modeling",
+        "data-quality",
+        "data-warehouse",
+        "docker",
+        "etl-pipeline",
+        "medallion-architecture",
+        "python",
+        "sql-server",
+        "star-schema"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-07-05T14:48:53Z",
+      "updatedAt": "2026-07-05T14:48:57Z"
+    },
+    "vigitel-dashboard": {
+      "name": "vigitel-dashboard",
+      "url": "https://github.com/KevenGustavo/vigitel-dashboard",
+      "homepage": "https://vigitel-dashboard.vercel.app",
+      "description": "Epidemiological data pipeline and analytics dashboard (2006–2024 Brazilian Ministry of Health VIGITEL survey). Medallion Architecture in PostgreSQL 18, async FastAPI backend, Vue 3 + ECharts frontend, Docker & GitHub Actions CI/CD.",
+      "language": "Vue",
+      "topics": [
+        "ci-cd",
+        "data-engineering",
+        "data-visualization",
+        "docker",
+        "echarts",
+        "fastapi",
+        "github-actions",
+        "medallion-architecture",
+        "postgresql",
+        "public-health",
+        "python",
+        "tailwindcss",
+        "vigitel",
+        "vite",
+        "vue3"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-09-29T20:31:47Z",
+      "updatedAt": "2026-12-26T15:00:47Z"
+    },
+    "movie-analytics-pipeline": {
+      "name": "movie-analytics-pipeline",
+      "url": "https://github.com/KevenGustavo/movie-analytics-pipeline",
+      "homepage": "",
+      "description": "End-to-end GCP ELT pipeline orchestrated with Apache Airflow for MovieLens ingestion, data quality, and dimensional modeling using Google Cloud Storage (GCS), BigQuery, Python, SQL, Docker, and Metabase.",
+      "language": "Python",
+      "topics": [
+        "apache-airflow",
+        "bigquery",
+        "data-engineering",
+        "data-quality",
+        "data-warehouse",
+        "etl-pipeline",
+        "google-cloud-platform",
+        "metabase",
+        "python",
+        "sql"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-04-15T23:14:52Z",
+      "updatedAt": "2026-12-26T15:00:46Z"
+    },
+    "oceanix-data-plataform": {
+      "name": "oceanix-data-plataform",
+      "url": "https://github.com/KevenGustavo/oceanix-data-plataform",
+      "homepage": "",
+      "description": "Cloud-native Medallion Data Lake platform on Microsoft Azure (ADLS Gen2) provisioned with Terraform IaC and orchestrated by Apache Airflow & Python (Global Fishing Watch + Weather APIs).",
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-07-17T19:00:37Z",
+      "updatedAt": "2026-12-26T17:53:45Z"
+    },
+    "freelascope-ai": {
+      "name": "freelascope-ai",
+      "url": "https://github.com/KevenGustavo/freelascope-ai",
+      "homepage": "",
+      "description": "Calculadora inteligente de escopo e orçamento para projetos de software. Decomposição técnica (WBS) via IA, cálculo determinístico com margem de segurança de +20%, cotação USD-BRL em tempo real e persistência local. 100% Vanilla JS, sem frameworks e anti-XSS.",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-10-25T17:13:29Z",
+      "updatedAt": "2026-10-25T17:28:55Z"
+    },
+    "Desafio_Lighthouse": {
+      "name": "Desafio_Lighthouse",
+      "url": "https://github.com/KevenGustavo/Desafio_Lighthouse",
+      "homepage": "",
+      "description": "End-to-end data engineering & analytics case (Indicium Lighthouse / LH Nautical): Python data cleaning, SQL business modeling, demand forecasting, recommendation system, and Docker.",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-03-23T14:48:25Z",
+      "updatedAt": "2026-12-26T17:53:47Z"
+    },
+    "SGBP": {
+      "name": "SGBP",
+      "url": "https://github.com/KevenGustavo/SGBP",
+      "homepage": "",
+      "description": "Sistema ERP completo para Gestão de Ativos Patrimoniais. Desenvolvido em Laravel 12 (MVC), inclui geração de relatórios PDF, dashboards de KPI e controle de rastreabilidade. Infraestrutura Docker.",
+      "language": "PHP",
+      "topics": [
+        "docker",
+        "full-stack",
+        "laravel",
+        "mvc-architecture",
+        "php",
+        "postgresql",
+        "system-design"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-03-31T23:20:58Z",
+      "updatedAt": "2026-03-31T23:21:02Z"
+    }
+  }
+}
