@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = `${PROFILE.name} — Data Engineer & Analytics Engineer`,
-  description = 'Data Engineer & Analytics Engineer specializing in Snowflake, dbt, Apache Airflow, AWS, PostgreSQL High Availability, SQL & Python. Cloud ELT architectures, engineering case studies, and technical consulting.',
+  title = `${PROFILE.name} — Data Engineer`,
+  description = 'Data Engineer building reliable cloud pipelines, clean analytics models, and high-availability databases. Work with Snowflake, dbt, Airflow, AWS, PostgreSQL, SQL & Python — open to engineering teams and selected consulting.',
 } = Astro.props;
 
 const canonicalUrl = `${PROFILE.siteUrl}/`;
@@ -19,7 +19,7 @@ const personSchema = {
   '@type': 'Person',
   name: PROFILE.fullName,
   alternateName: PROFILE.name,
-  jobTitle: 'Data Engineer & Analytics Engineer',
+  jobTitle: 'Data Engineer',
   description,
   url: canonicalUrl,
   email: `mailto:${PROFILE.email}`,
@@ -104,11 +104,11 @@ const personSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${PROFILE.siteUrl}/og-image.png`} />
 
-    <!-- Preconnect fonts -->
+    <!-- Editorial Type Pairing: Instrument Serif + DM Sans + IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
 

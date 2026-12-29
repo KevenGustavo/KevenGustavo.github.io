@@ -13,18 +13,22 @@ const { cases } = Astro.props;
 {cases.map((item) => (
   <dialog
     id={`case-dialog-${item.id}`}
-    class="case-dialog"
+    class="case-sheet"
     closedby="any"
-    aria-labelledby={`case-dialog-title-${item.id}`}
+    aria-labelledby={`case-sheet-title-${item.id}`}
   >
-    <div class="case-dialog__shell">
-      <div class="case-dialog__header">
-        <div>
-          <p class="eyebrow eyebrow--compact">
+    <div class="case-sheet__shell">
+      <header class="case-sheet__header">
+        <div class="case-sheet__heading">
+          <p class="case-sheet__meta-line">
+            <span>{item.index}</span>
+            <span aria-hidden="true">/</span>
             <span data-lang="en">{item.categoryLabel.en}</span>
             <span data-lang="pt" hidden>{item.categoryLabel.pt}</span>
+            <span aria-hidden="true">·</span>
+            <span>{item.year}</span>
           </p>
-          <h1 id={`case-dialog-title-${item.id}`} class="case-dialog__title">
+          <h1 id={`case-sheet-title-${item.id}`} class="case-sheet__title">
             <span data-lang="en">{item.title.en}</span>
             <span data-lang="pt" hidden>{item.title.pt}</span>
           </h1>
@@ -32,52 +36,132 @@ const { cases } = Astro.props;
         <form method="dialog">
           <button
             type="submit"
-            class="icon-btn"
+            class="sheet-close"
             aria-label={`Close ${item.title.en}`}
           >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
             </svg>
           </button>
         </form>
-      </div>
+      </header>
 
-      <div class="case-dialog__meta">
-        <div class="metric-pill">
-          <span class="metric-pill__val">{item.headlineMetric}</span>
-          <span class="metric-pill__lbl">
-            <span data-lang="en">{item.headlineMetricLabel.en}</span>
-            <span data-lang="pt" hidden>{item.headlineMetricLabel.pt}</span>
-          </span>
+      <div class="case-sheet__strip">
+        <div class="sheet-metric">
+          <strong>{item.headlineMetric}</strong>
+          <span data-lang="en">{item.headlineMetricLabel.en}</span>
+          <span data-lang="pt" hidden>{item.headlineMetricLabel.pt}</span>
         </div>
-        <div class="role-pill">
+        <span class="sheet-role">
           <span data-lang="en">{item.role.en}</span>
           <span data-lang="pt" hidden>{item.role.pt}</span>
-        </div>
+        </span>
       </div>
 
-      <div class="case-dialog__body">
-        <section class="dialog-block">
-          <h2>
-            <span data-lang="en">{UI_COPY.dialog.architecture.en}</span>
-            <span data-lang="pt" hidden>{UI_COPY.dialog.architecture.pt}</span>
-          </h2>
-          <ArchitectureDiagram stages={item.stages} />
-        </section>
+      <div class="sheet-tabs" role="tablist" aria-label="Case study reading mode">
+        <button
+          type="button"
+          role="tab"
+          id={`tab-summary-${item.id}`}
+          aria-selected="true"
+          aria-controls={`panel-summary-${item.id}`}
+          class="sheet-tab"
+          data-sheet-tab="summary"
+        >
+          <span data-lang="en">{UI_COPY.dialog.summaryTab.en}</span>
+          <span data-lang="pt" hidden>{UI_COPY.dialog.summaryTab.pt}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id={`tab-tech-${item.id}`}
+          aria-selected="false"
+          aria-controls={`panel-tech-${item.id}`}
+          tabindex="-1"
+          class="sheet-tab"
+          data-sheet-tab="tech"
+        >
+          <span data-lang="en">{UI_COPY.dialog.techTab.en}</span>
+          <span data-lang="pt" hidden>{UI_COPY.dialog.techTab.pt}</span>
+        </button>
+      </div>
 
-        <div class="dialog-two-col">
-          <section class="dialog-block">
+      <div class="case-sheet__body">
+        <!-- TAB 1: Plain-Language Summary (Non-technical clients & fast scans) -->
+        <div
+          id={`panel-summary-${item.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-summary-${item.id}`}
+          class="sheet-panel"
+          data-sheet-panel="summary"
+        >
+          <p class="sheet-lead">
+            <span data-lang="en">{item.plainTitle.en}</span>
+            <span data-lang="pt" hidden>{item.plainTitle.pt}</span>
+          </p>
+          <p class="sheet-copy">
+            <span data-lang="en">{item.plainSummary.en}</span>
+            <span data-lang="pt" hidden>{item.plainSummary.pt}</span>
+          </p>
+
+          <div class="sheet-grid-two">
+            <section class="sheet-block">
+              <h2>
+                <span data-lang="en">{UI_COPY.dialog.whatWentWrong.en}</span>
+                <span data-lang="pt" hidden>{UI_COPY.dialog.whatWentWrong.pt}</span>
+              </h2>
+              <p>
+                <span data-lang="en">{item.problem.en}</span>
+                <span data-lang="pt" hidden>{item.problem.pt}</span>
+              </p>
+            </section>
+
+            <section class="sheet-block">
+              <h2>
+                <span data-lang="en">{UI_COPY.dialog.whatChanged.en}</span>
+                <span data-lang="pt" hidden>{UI_COPY.dialog.whatChanged.pt}</span>
+              </h2>
+              <p>
+                <span data-lang="en">{item.businessOutcome.en}</span>
+                <span data-lang="pt" hidden>{item.businessOutcome.pt}</span>
+              </p>
+            </section>
+          </div>
+
+          <section class="sheet-block">
             <h2>
-              <span data-lang="en">{UI_COPY.dialog.problem.en}</span>
-              <span data-lang="pt" hidden>{UI_COPY.dialog.problem.pt}</span>
+              <span data-lang="en">{UI_COPY.dialog.results.en}</span>
+              <span data-lang="pt" hidden>{UI_COPY.dialog.results.pt}</span>
             </h2>
-            <p>
-              <span data-lang="en">{item.problem.en}</span>
-              <span data-lang="pt" hidden>{item.problem.pt}</span>
-            </p>
+            <ul class="editorial-list">
+              {item.results.map((res) => (
+                <li>
+                  <span data-lang="en">{res.en}</span>
+                  <span data-lang="pt" hidden>{res.pt}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <!-- TAB 2: Technical Blueprint (Recruiters, Engineers & Hiring Managers) -->
+        <div
+          id={`panel-tech-${item.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-tech-${item.id}`}
+          class="sheet-panel"
+          data-sheet-panel="tech"
+          hidden
+        >
+          <section class="sheet-block">
+            <h2>
+              <span data-lang="en">{UI_COPY.dialog.architecture.en}</span>
+              <span data-lang="pt" hidden>{UI_COPY.dialog.architecture.pt}</span>
+            </h2>
+            <ArchitectureDiagram stages={item.stages} />
           </section>
 
-          <section class="dialog-block">
+          <section class="sheet-block">
             <h2>
               <span data-lang="en">{UI_COPY.dialog.constraints.en}</span>
               <span data-lang="pt" hidden>{UI_COPY.dialog.constraints.pt}</span>
@@ -87,46 +171,32 @@ const { cases } = Astro.props;
               <span data-lang="pt" hidden>{item.constraints.pt}</span>
             </p>
           </section>
-        </div>
 
-        <section class="dialog-block">
-          <h2>
-            <span data-lang="en">{UI_COPY.dialog.decisions.en}</span>
-            <span data-lang="pt" hidden>{UI_COPY.dialog.decisions.pt}</span>
-          </h2>
-          <ul class="adr-list">
-            {item.decisions.map((adr) => (
-              <li class="adr-item">
-                <h3>
-                  <span data-lang="en">{adr.title.en}</span>
-                  <span data-lang="pt" hidden>{adr.title.pt}</span>
-                </h3>
-                <p>
-                  <span data-lang="en">{adr.detail.en}</span>
-                  <span data-lang="pt" hidden>{adr.detail.pt}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <div class="dialog-two-col">
-          <section class="dialog-block">
+          <section class="sheet-block">
             <h2>
-              <span data-lang="en">{UI_COPY.dialog.results.en}</span>
-              <span data-lang="pt" hidden>{UI_COPY.dialog.results.pt}</span>
+              <span data-lang="en">{UI_COPY.dialog.decisions.en}</span>
+              <span data-lang="pt" hidden>{UI_COPY.dialog.decisions.pt}</span>
             </h2>
-            <ul class="check-list">
-              {item.results.map((res) => (
+            <ol class="adr-ledger">
+              {item.decisions.map((adr, ai) => (
                 <li>
-                  <span data-lang="en">{res.en}</span>
-                  <span data-lang="pt" hidden>{res.pt}</span>
+                  <span class="adr-num">0{ai + 1}</span>
+                  <div>
+                    <h3>
+                      <span data-lang="en">{adr.title.en}</span>
+                      <span data-lang="pt" hidden>{adr.title.pt}</span>
+                    </h3>
+                    <p>
+                      <span data-lang="en">{adr.detail.en}</span>
+                      <span data-lang="pt" hidden>{adr.detail.pt}</span>
+                    </p>
+                  </div>
                 </li>
               ))}
-            </ul>
+            </ol>
           </section>
 
-          <section class="dialog-block">
+          <section class="sheet-block">
             <h2>
               <span data-lang="en">{UI_COPY.dialog.repro.en}</span>
               <span data-lang="pt" hidden>{UI_COPY.dialog.repro.pt}</span>
@@ -135,31 +205,27 @@ const { cases } = Astro.props;
               <span data-lang="en">{item.reproducibility.en}</span>
               <span data-lang="pt" hidden>{item.reproducibility.pt}</span>
             </p>
-            <ul class="tag-list" role="list">
-              {item.stack.map((tech) => (
-                <li class="tag">{tech}</li>
-              ))}
-            </ul>
+            <p class="stack-inline">{item.stack.join(' · ')}</p>
           </section>
         </div>
       </div>
 
-      <div class="case-dialog__footer">
-        <div class="dialog-actions">
-          <a href={item.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+      <footer class="case-sheet__footer">
+        <div class="sheet-actions">
+          <a href={item.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
             <span data-lang="en">{UI_COPY.buttons.viewRepo.en}</span>
             <span data-lang="pt" hidden>{UI_COPY.buttons.viewRepo.pt}</span>
             <span aria-hidden="true">↗</span>
           </a>
           {item.liveUrl && (
-            <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" class="btn btn--emerald">
+            <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" class="btn btn--pine btn--sm">
               <span data-lang="en">{UI_COPY.buttons.liveDemo.en}</span>
               <span data-lang="pt" hidden>{UI_COPY.buttons.liveDemo.pt}</span>
               <span aria-hidden="true">↗</span>
             </a>
           )}
           {item.pdfCard && (
-            <a href={item.pdfCard} target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+            <a href={item.pdfCard} target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
               <span data-lang="en">{UI_COPY.buttons.pdfBrief.en}</span>
               <span data-lang="pt" hidden>{UI_COPY.buttons.pdfBrief.pt}</span>
               <span aria-hidden="true">↗</span>
@@ -167,12 +233,12 @@ const { cases } = Astro.props;
           )}
         </div>
         <form method="dialog">
-          <button type="submit" class="btn btn--subtle">
+          <button type="submit" class="btn btn--quiet btn--sm">
             <span data-lang="en">{UI_COPY.buttons.close.en}</span>
             <span data-lang="pt" hidden>{UI_COPY.buttons.close.pt}</span>
           </button>
         </form>
-      </div>
+      </footer>
     </div>
   </dialog>
 ))}

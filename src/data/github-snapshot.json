@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-29T13:47:22.590Z",
+  "syncedAt": "2026-12-29T14:05:12.020Z",
   "source": "github-rest-api",
   "profile": {
     "login": "KevenGustavo",
     "name": "Keven Gomes",
-    "publicRepos": 24,
+    "publicRepos": 25,
     "followers": 4,
     "avatarUrl": "https://avatars.githubusercontent.com/u/62486305?v=4",
     "htmlUrl": "https://github.com/KevenGustavo"
@@ -23,15 +23,15 @@
       "count": 3
     },
     {
+      "name": "JavaScript",
+      "count": 2
+    },
+    {
+      "name": "TypeScript",
+      "count": 1
+    },
+    {
       "name": "Elixir",
-      "count": 1
-    },
-    {
-      "name": "Clojure",
-      "count": 1
-    },
-    {
-      "name": "Haskell",
       "count": 1
     }
   ],
@@ -163,11 +163,22 @@
       "homepage": "",
       "description": "Cloud-native Medallion Data Lake platform on Microsoft Azure (ADLS Gen2) provisioned with Terraform IaC and orchestrated by Apache Airflow & Python (Global Fishing Watch + Weather APIs).",
       "language": "Python",
-      "topics": [],
+      "topics": [
+        "adls-gen2",
+        "apache-airflow",
+        "azure",
+        "data-engineering",
+        "docker",
+        "iac",
+        "medallion-architecture",
+        "pyspark",
+        "python",
+        "terraform"
+      ],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-07-17T19:00:37Z",
-      "updatedAt": "2026-12-26T17:53:45Z"
+      "pushedAt": "2026-12-29T13:49:13Z",
+      "updatedAt": "2026-12-29T13:49:15Z"
     },
     "freelascope-ai": {
       "name": "freelascope-ai",
