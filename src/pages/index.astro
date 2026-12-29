@@ -1,9 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DataRefineryHero from '../components/DataRefineryHero.astro';
 import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
 import CaseStudyDialog from '../components/CaseStudyDialog.astro';
 import githubSnapshot from '../data/github-snapshot.json';
+import portraitImg from '../assets/portrait.jpeg';
+import ecommerceImg from '../assets/previews/ecommerce-metabase.png';
 import {
   PROFILE,
   HERO_LENSES,
@@ -90,6 +93,7 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
         </button>
       </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main>
@@ -97,12 +101,24 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
     <section class="hero">
       <div class="container">
         <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="hero-meta">
-              <span class="hero-meta__dot" aria-hidden="true"></span>
-              <span data-lang="en">{PROFILE.roleTitle.en} · {PROFILE.location.en} · English C1</span>
-              <span data-lang="pt" hidden>{PROFILE.roleTitle.pt} · {PROFILE.location.pt} · Inglês C1</span>
-            </p>
+          <div class="hero-copy hero-enter hero-enter--1">
+            <div class="hero-meta">
+              <Image
+                src={portraitImg}
+                width={76}
+                height={76}
+                alt="Keven Gomes"
+                class="hero-avatar"
+                loading="eager"
+                format="webp"
+                quality={85}
+              />
+              <span class="hero-meta__text">
+                <span class="hero-meta__dot" aria-hidden="true"></span>
+                <span data-lang="en">{PROFILE.roleTitle.en} · {PROFILE.location.en} · English C1</span>
+                <span data-lang="pt" hidden>{PROFILE.roleTitle.pt} · {PROFILE.location.pt} · Inglês C1</span>
+              </span>
+            </div>
 
             <h1 id="main-heading" tabindex="-1" class="hero__title">
               <span data-lang="en">
@@ -159,13 +175,15 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
             </div>
 
             <div class="hero__social-line">
-              <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub <span class="arrow-glide" aria-hidden="true">↗</span></a>
+              <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow-glide" aria-hidden="true">↗</span></a>
               <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
             </div>
           </div>
 
-          <DataRefineryHero />
+          <div class="hero-enter hero-enter--2">
+            <DataRefineryHero />
+          </div>
         </div>
 
         <div class="proof-strip" aria-label="Selected real-world results">
@@ -245,7 +263,7 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
                   >
                     <span data-lang="en">{UI_COPY.buttons.viewRepo.en}</span>
                     <span data-lang="pt" hidden>{UI_COPY.buttons.viewRepo.pt}</span>
-                    <span aria-hidden="true">↗</span>
+                    <span class="arrow-glide" aria-hidden="true">↗</span>
                   </a>
                   {item.pdfCard && (
                     <a
@@ -256,7 +274,7 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
                     >
                       <span data-lang="en">{UI_COPY.buttons.pdfBrief.en}</span>
                       <span data-lang="pt" hidden>{UI_COPY.buttons.pdfBrief.pt}</span>
-                      <span aria-hidden="true">↗</span>
+                      <span class="arrow-glide" aria-hidden="true">↗</span>
                     </a>
                   )}
                 </div>
@@ -270,6 +288,24 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
                     <span data-lang="pt" hidden>{item.headlineMetricLabel.pt}</span>
                   </span>
                 </div>
+                {item.id === 'ecommerce-mds' && (
+                  <figure class="spread-preview">
+                    <div class="spread-preview__frame">
+                      <Image
+                        src={ecommerceImg}
+                        alt="E-Commerce Modern Data Stack Metabase executive sales dashboard"
+                        width={760}
+                        loading="lazy"
+                        format="webp"
+                        quality={84}
+                      />
+                    </div>
+                    <figcaption>
+                      <span data-lang="en">Actual Metabase output · 800.9k net revenue across 656 modeled orders</span>
+                      <span data-lang="pt" hidden>Dashboard Metabase real · 800,9 mil de receita sobre 656 pedidos modelados</span>
+                    </figcaption>
+                  </figure>
+                )}
                 <ArchitectureDiagram stages={item.stages} />
                 <p class="plate-stack">{item.stack.join(' · ')}</p>
               </div>
@@ -333,7 +369,7 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
                   >
                     <span data-lang="en">{UI_COPY.buttons.liveDemo.en}</span>
                     <span data-lang="pt" hidden>{UI_COPY.buttons.liveDemo.pt}</span>
-                    <span aria-hidden="true">↗</span>
+                    <span class="arrow-glide" aria-hidden="true">↗</span>
                   </a>
                 ) : (
                   <a
@@ -345,7 +381,7 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
                   >
                     <span data-lang="en">{UI_COPY.buttons.viewRepo.en}</span>
                     <span data-lang="pt" hidden>{UI_COPY.buttons.viewRepo.pt}</span>
-                    <span aria-hidden="true">↗</span>
+                    <span class="arrow-glide" aria-hidden="true">↗</span>
                   </a>
                 )}
               </div>
@@ -413,7 +449,7 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
                 >
                   <span data-lang="en">{UI_COPY.buttons.scopeCta.en}</span>
                   <span data-lang="pt" hidden>{UI_COPY.buttons.scopeCta.pt}</span>
-                  <span aria-hidden="true">↗</span>
+                  <span class="arrow-glide" aria-hidden="true">↗</span>
                 </a>
               </div>
             </article>
@@ -523,25 +559,25 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
                 <li>
                   <a href="/cards/01-ecommerce-modern-data-stack.pdf" target="_blank" rel="noopener noreferrer">
                     <span>01 · E-Commerce Modern Data Stack</span>
-                    <span>PDF ↗</span>
+                    <span>PDF <span class="arrow-glide" aria-hidden="true">↗</span></span>
                   </a>
                 </li>
                 <li>
                   <a href="/cards/02-postgresql-ha-chaos-lab.pdf" target="_blank" rel="noopener noreferrer">
                     <span>02 · PostgreSQL 16 HA &amp; Chaos Lab</span>
-                    <span>PDF ↗</span>
+                    <span>PDF <span class="arrow-glide" aria-hidden="true">↗</span></span>
                   </a>
                 </li>
                 <li>
                   <a href="/cards/03-sql-server-medallion-dw.pdf" target="_blank" rel="noopener noreferrer">
                     <span>03 · SQL Server Medallion DW</span>
-                    <span>PDF ↗</span>
+                    <span>PDF <span class="arrow-glide" aria-hidden="true">↗</span></span>
                   </a>
                 </li>
                 <li>
                   <a href="/cards/04-multi-cloud-data-platforms.pdf" target="_blank" rel="noopener noreferrer">
                     <span>04 · Multi-Cloud &amp; Full-Stack Data</span>
-                    <span>PDF ↗</span>
+                    <span>PDF <span class="arrow-glide" aria-hidden="true">↗</span></span>
                   </a>
                 </li>
               </ul>
@@ -632,8 +668,9 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
                 <span data-lang="pt" hidden>{proj.description.pt}</span>
               </p>
               <a href={proj.url} target="_blank" rel="noopener noreferrer">
-                <span data-lang="en">Open repository ↗</span>
-                <span data-lang="pt" hidden>Ver repositório ↗</span>
+                <span data-lang="en">Open repository</span>
+                <span data-lang="pt" hidden>Ver repositório</span>{' '}
+                <span class="arrow-glide" aria-hidden="true">↗</span>
               </a>
             </article>
           ))}
@@ -683,16 +720,26 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
                 <span data-lang="pt" hidden>{UI_COPY.buttons.copyEmail.pt}</span>
               </button>
               <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" class="btn btn--quiet">
-                LinkedIn ↗
+                LinkedIn <span class="arrow-glide" aria-hidden="true">↗</span>
               </a>
               <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn--quiet">
-                GitHub ↗
+                GitHub <span class="arrow-glide" aria-hidden="true">↗</span>
               </a>
             </div>
             <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
           </div>
 
           <div class="contact-meta">
+            <Image
+              src={portraitImg}
+              width={256}
+              height={256}
+              alt="Portrait of Keven Gomes, Data Engineer"
+              class="contact-portrait"
+              loading="lazy"
+              format="webp"
+              quality={85}
+            />
             <div><strong>Email:</strong> {PROFILE.email}</div>
             <div>
               <strong>
@@ -731,6 +778,7 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
 
   <script>
     const root = document.documentElement;
+    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // 1. Live São Luís (BRT / UTC-3) clock
     const clockEl = document.getElementById('brt-clock');
@@ -751,7 +799,7 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
     updateClock();
     window.setInterval(updateClock, 30000);
 
-    // 2. Bilingual EN <-> PT toggle
+    // 2. Bilingual EN <-> PT toggle (instant — no motion on high-frequency switch)
     const langButtons = document.querySelectorAll<HTMLButtonElement>('[data-set-lang]');
     function applyLang(lang: 'en' | 'pt') {
       root.lang = lang;
@@ -817,13 +865,27 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
       });
     });
 
-    // 5. Interactive "Chaos -> Clarity" Data Refinery Hero Widget
+    // 5. Interactive "Chaos -> Clarity" Data Refinery Hero Widget (opens on Before · Raw Mess)
+    const refineryRoot = document.querySelector<HTMLElement>('.refinery');
     const scenarioBtns = document.querySelectorAll<HTMLButtonElement>('[data-refinery-scenario]');
     const scenarioPanels = document.querySelectorAll<HTMLElement>('[data-scenario-panel]');
     const stateBtns = document.querySelectorAll<HTMLButtonElement>('[data-refinery-state]');
-    let currentRefineryState: 'before' | 'after' = 'after';
+    let currentRefineryState: 'before' | 'after' = 'before';
+    let refineTimer: number | undefined;
 
-    function applyRefineryState(state: 'before' | 'after') {
+    function triggerRefineSweep() {
+      if (!refineryRoot || prefersReducedMotion()) return;
+      refineryRoot.classList.remove('is-refining');
+      // Force reflow so rapid re-triggers play cleanly
+      void refineryRoot.offsetWidth;
+      refineryRoot.classList.add('is-refining');
+      if (refineTimer) window.clearTimeout(refineTimer);
+      refineTimer = window.setTimeout(() => {
+        refineryRoot.classList.remove('is-refining');
+      }, 480);
+    }
+
+    function applyRefineryState(state: 'before' | 'after', animate = false) {
       currentRefineryState = state;
       stateBtns.forEach((b) => {
         b.setAttribute('aria-pressed', String(b.dataset.refineryState === state));
@@ -831,6 +893,9 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
       document.querySelectorAll<HTMLElement>('[data-state-panel]').forEach((panel) => {
         panel.hidden = panel.dataset.statePanel !== state;
       });
+      if (animate && state === 'after') {
+        triggerRefineSweep();
+      }
     }
 
     scenarioBtns.forEach((btn) => {
@@ -840,15 +905,24 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
         scenarioPanels.forEach((p) => {
           p.hidden = p.dataset.scenarioPanel !== id;
         });
-        applyRefineryState(currentRefineryState);
+        applyRefineryState(currentRefineryState, false);
       });
     });
 
     stateBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const next = btn.dataset.refineryState === 'before' ? 'before' : 'after';
-        applyRefineryState(next);
+        const changedToAfter = currentRefineryState === 'before' && next === 'after';
+        applyRefineryState(next, changedToAfter);
       });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-refinery-run]').forEach((btn) => {
+      btn.addEventListener('click', () => applyRefineryState('after', true));
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-refinery-reset]').forEach((btn) => {
+      btn.addEventListener('click', () => applyRefineryState('before', false));
     });
 
     // 6. Case Study Domain Filter
@@ -864,14 +938,60 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
       });
     });
 
-    // 7. Native <dialog> side-sheets + Safari light-dismiss fallback + modal tabs
+    // 7. Native <dialog> side-sheets with Modern Web Guidance top-layer exit fallback
+    let supportsDisplayTransition: boolean | undefined;
+    function canTransitionDisplay() {
+      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+        return false;
+      }
+      const probe = document.createElement('div');
+      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = 'none';
+      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+      probe.remove();
+      return supportsDisplayTransition;
+    }
+
+    function supportsTopLayerExit() {
+      return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+    }
+
+    async function closeTopLayer(dialog: HTMLDialogElement) {
+      if (!supportsTopLayerExit() && !prefersReducedMotion()) {
+        dialog.setAttribute('data-closing', '');
+        const animations = dialog.getAnimations({ subtree: true });
+        if (animations.length > 0) {
+          await Promise.race([
+            Promise.allSettled(animations.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 400)),
+          ]);
+        }
+        if (!dialog.hasAttribute('data-closing')) return;
+        dialog.removeAttribute('data-closing');
+      }
+      dialog.close();
+    }
+
     document.querySelectorAll<HTMLButtonElement>('[data-open-dialog]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.openDialog;
         if (!id) return;
         const dialog = document.getElementById(id) as HTMLDialogElement | null;
         if (dialog && typeof dialog.showModal === 'function') {
+          dialog.removeAttribute('data-closing');
           dialog.showModal();
+        }
+      });
+    });
+
+    document.querySelectorAll<HTMLDialogElement>('dialog.case-sheet').forEach((dialog) => {
+      dialog.addEventListener('cancel', (e) => {
+        if (!supportsTopLayerExit() && !prefersReducedMotion()) {
+          e.preventDefault();
+          closeTopLayer(dialog);
         }
       });
     });
@@ -887,7 +1007,7 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
           pressedOutside = outside(e, dialog);
         });
         dialog.addEventListener('pointerup', (e) => {
-          if (pressedOutside && outside(e, dialog)) dialog.close();
+          if (pressedOutside && outside(e, dialog)) closeTopLayer(dialog);
         });
       });
     }
@@ -945,13 +1065,13 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
     // 9. IntersectionObserver fallback for browsers without CSS scroll-driven animations
     if (
       !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
-      window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+      !prefersReducedMotion()
     ) {
       const els = document.querySelectorAll<HTMLElement>('.reveal-on-scroll');
       els.forEach((el) => {
         el.style.opacity = '0.35';
         el.style.transform = 'translateY(14px)';
-        el.style.transition = 'opacity 0.45s ease-out, transform 0.45s ease-out';
+        el.style.transition = 'opacity 0.4s ease-out, transform 0.4s ease-out';
       });
       const io = new IntersectionObserver(
         (entries) => {

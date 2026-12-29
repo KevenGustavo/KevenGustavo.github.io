@@ -53,6 +53,8 @@ export interface ProjectCase {
   githubUrl: string;
   liveUrl?: string;
   pdfCard?: string;
+  previewKey?: 'ecommerce' | 'vigitel' | 'movielens';
+  previewCaption?: BilingualText;
   stages: ArchitectureStage[];
   problem: BilingualText;
   constraints: BilingualText;
@@ -385,6 +387,8 @@ export const UI_COPY = {
     close: { en: 'Close', pt: 'Fechar' },
     rawTab: { en: 'Before · Raw Mess', pt: 'Antes · Sem Tratamento' },
     cleanTab: { en: 'After · Engineered', pt: 'Depois · Estruturado' },
+    runPipeline: { en: 'Run pipeline →', pt: 'Rodar pipeline →' },
+    inspectRaw: { en: 'Compare raw input', pt: 'Ver dado bruto' },
   },
   dialog: {
     summaryTab: { en: 'Plain-Language Summary', pt: 'Visão Geral' },
@@ -433,6 +437,11 @@ export const FLAGSHIP_CASES: ProjectCase[] = [
     stack: ['Python', 'MongoDB', 'PostgreSQL', 'Apache Airflow (Cosmos)', 'dbt Core', 'Metabase', 'Docker'],
     githubUrl: 'https://github.com/KevenGustavo/mds-mongodb-dbt-project',
     pdfCard: '/cards/01-ecommerce-modern-data-stack.pdf',
+    previewKey: 'ecommerce',
+    previewCaption: {
+      en: 'Metabase output · 800,916.62 net revenue across 656 modeled orders by city',
+      pt: 'Dashboard Metabase · 800,9 mil de receita líquida sobre 656 pedidos modelados por cidade',
+    },
     stages: [
       { label: '01 · Source', tech: 'MongoDB', detail: { en: 'Nested JSON orders', pt: 'Pedidos JSON' } },
       { label: '02 · Raw', tech: 'Python + PG', detail: { en: 'execute_values batch', pt: 'Lotes em Python' } },
@@ -690,6 +699,11 @@ export const FLAGSHIP_CASES: ProjectCase[] = [
     githubUrl: 'https://github.com/KevenGustavo/vigitel-dashboard',
     liveUrl: 'https://vigitel-dashboard.vercel.app',
     pdfCard: '/cards/04-multi-cloud-data-platforms.pdf',
+    previewKey: 'vigitel',
+    previewCaption: {
+      en: 'Live production app (vigitel-dashboard.vercel.app) · 18-year longitudinal public health explorer',
+      pt: 'Aplicação ao vivo (vigitel-dashboard.vercel.app) · série histórica de 18 anos em produção',
+    },
     stages: [
       { label: '01 · Data', tech: 'VIGITEL 06–24', detail: { en: '18-year microdata', pt: 'Série 2006–2024' } },
       { label: '02 · Clean', tech: 'PostgreSQL 18', detail: { en: 'Medallion + Star', pt: 'Medallion + Star' } },
@@ -775,6 +789,11 @@ export const FLAGSHIP_CASES: ProjectCase[] = [
     stack: ['Google Cloud (GCS)', 'BigQuery', 'Apache Airflow', 'Python', 'SQL', 'Docker', 'Metabase'],
     githubUrl: 'https://github.com/KevenGustavo/movie-analytics-pipeline',
     pdfCard: '/cards/04-multi-cloud-data-platforms.pdf',
+    previewKey: 'movielens',
+    previewCaption: {
+      en: 'Metabase on BigQuery · 2,046,124 ratings across 105,071 movies modeled via Airflow',
+      pt: 'Metabase sobre BigQuery · 2.046.124 avaliações em 105.071 filmes via Airflow',
+    },
     stages: [
       { label: '01 · Extract', tech: 'Airflow', detail: { en: 'Automated ingest', pt: 'Ingestão diária' } },
       { label: '02 · Land', tech: 'Cloud Storage', detail: { en: 'Raw GCS bucket', pt: 'Bucket bruto' } },

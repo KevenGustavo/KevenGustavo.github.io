@@ -22,12 +22,12 @@ import { REFINERY_SCENARIOS, UI_COPY } from '../data/portfolio-content';
 
   <div class="refinery__state-row">
     <div class="refinery__switch" role="group" aria-label="Toggle raw input or clean output">
-      <button type="button" class="refinery__state-btn" data-refinery-state="before" aria-pressed="false">
+      <button type="button" class="refinery__state-btn" data-refinery-state="before" aria-pressed="true">
         <span class="state-dot state-dot--raw" aria-hidden="true"></span>
         <span data-lang="en">{UI_COPY.buttons.rawTab.en}</span>
         <span data-lang="pt" hidden>{UI_COPY.buttons.rawTab.pt}</span>
       </button>
-      <button type="button" class="refinery__state-btn" data-refinery-state="after" aria-pressed="true">
+      <button type="button" class="refinery__state-btn" data-refinery-state="after" aria-pressed="false">
         <span class="state-dot state-dot--clean" aria-hidden="true"></span>
         <span data-lang="en">{UI_COPY.buttons.cleanTab.en}</span>
         <span data-lang="pt" hidden>{UI_COPY.buttons.cleanTab.pt}</span>
@@ -36,6 +36,8 @@ import { REFINERY_SCENARIOS, UI_COPY } from '../data/portfolio-content';
   </div>
 
   <div class="refinery__body">
+    <div class="refinery__scan" aria-hidden="true"></div>
+
     {REFINERY_SCENARIOS.map((sc, i) => (
       <div
         class="refinery__scenario"
@@ -47,8 +49,8 @@ import { REFINERY_SCENARIOS, UI_COPY } from '../data/portfolio-content';
           <span data-lang="pt" hidden>{sc.context.pt}</span>
         </p>
 
-        <!-- BEFORE VIEW -->
-        <div class="refinery__view refinery__view--before" data-state-panel="before" hidden>
+        <!-- BEFORE VIEW (Default initial state for stronger visual contrast) -->
+        <div class="refinery__view refinery__view--before" data-state-panel="before">
           <h2 class="refinery__heading">
             <span data-lang="en">{sc.before.heading.en}</span>
             <span data-lang="pt" hidden>{sc.before.heading.pt}</span>
@@ -81,13 +83,19 @@ import { REFINERY_SCENARIOS, UI_COPY } from '../data/portfolio-content';
           </div>
 
           <div class="refinery__foot refinery__foot--raw">
-            <span data-lang="en">{sc.before.footnote.en}</span>
-            <span data-lang="pt" hidden>{sc.before.footnote.pt}</span>
+            <span class="refinery__foot-copy">
+              <span data-lang="en">{sc.before.footnote.en}</span>
+              <span data-lang="pt" hidden>{sc.before.footnote.pt}</span>
+            </span>
+            <button type="button" class="btn btn--primary btn--sm refinery__run-btn" data-refinery-run>
+              <span data-lang="en">{UI_COPY.buttons.runPipeline.en}</span>
+              <span data-lang="pt" hidden>{UI_COPY.buttons.runPipeline.pt}</span>
+            </button>
           </div>
         </div>
 
         <!-- AFTER VIEW -->
-        <div class="refinery__view refinery__view--after" data-state-panel="after">
+        <div class="refinery__view refinery__view--after" data-state-panel="after" hidden>
           <h2 class="refinery__heading">
             <span data-lang="en">{sc.after.heading.en}</span>
             <span data-lang="pt" hidden>{sc.after.heading.pt}</span>
@@ -120,9 +128,15 @@ import { REFINERY_SCENARIOS, UI_COPY } from '../data/portfolio-content';
           </div>
 
           <div class="refinery__foot refinery__foot--clean">
-            <strong>{sc.after.metricValue}</strong>
-            <span data-lang="en">{sc.after.footnote.en}</span>
-            <span data-lang="pt" hidden>{sc.after.footnote.pt}</span>
+            <div class="refinery__foot-stack">
+              <strong>{sc.after.metricValue}</strong>
+              <span data-lang="en">{sc.after.footnote.en}</span>
+              <span data-lang="pt" hidden>{sc.after.footnote.pt}</span>
+            </div>
+            <button type="button" class="inline-link-btn refinery__reset-btn" data-refinery-reset>
+              <span data-lang="en">{UI_COPY.buttons.inspectRaw.en}</span>
+              <span data-lang="pt" hidden>{UI_COPY.buttons.inspectRaw.pt}</span>
+            </button>
           </div>
         </div>
       </div>

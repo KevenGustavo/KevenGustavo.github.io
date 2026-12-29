@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-29T14:05:12.020Z",
+  "syncedAt": "2026-12-29T14:33:48.127Z",
   "source": "github-rest-api",
   "profile": {
     "login": "KevenGustavo",
@@ -27,11 +27,11 @@
       "count": 2
     },
     {
-      "name": "TypeScript",
+      "name": "Vue",
       "count": 1
     },
     {
-      "name": "Elixir",
+      "name": "TSQL",
       "count": 1
     }
   ],
@@ -57,7 +57,7 @@
       ],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-07-14T14:33:29Z",
+      "pushedAt": "2026-12-29T14:31:29Z",
       "updatedAt": "2026-12-26T15:00:45Z"
     },
     "postgres-ha-auto-failover-lab": {
@@ -80,7 +80,7 @@
       ],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-06-23T13:41:55Z",
+      "pushedAt": "2026-12-29T14:31:31Z",
       "updatedAt": "2026-12-26T15:00:44Z"
     },
     "data-warehouse-project": {
@@ -103,7 +103,7 @@
       ],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-07-05T14:48:53Z",
+      "pushedAt": "2026-12-29T14:31:34Z",
       "updatedAt": "2026-07-05T14:48:57Z"
     },
     "vigitel-dashboard": {
@@ -131,7 +131,7 @@
       ],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-09-29T20:31:47Z",
+      "pushedAt": "2026-12-29T14:31:36Z",
       "updatedAt": "2026-12-26T15:00:47Z"
     },
     "movie-analytics-pipeline": {
@@ -154,7 +154,7 @@
       ],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-04-15T23:14:52Z",
+      "pushedAt": "2026-12-29T14:31:39Z",
       "updatedAt": "2026-12-26T15:00:46Z"
     },
     "oceanix-data-plataform": {
