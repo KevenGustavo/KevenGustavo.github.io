@@ -16,6 +16,7 @@ export interface RefineryScenario {
   index: string;
   tabLabel: BilingualText;
   context: BilingualText;
+  pipelineStep: BilingualText;
   before: {
     heading: BilingualText;
     summary: BilingualText;
@@ -188,6 +189,10 @@ export const REFINERY_SCENARIOS: RefineryScenario[] = [
       en: 'Ambev (AB InBev) · Supply Chain Reporting',
       pt: 'Ambev (AB InBev) · Relatórios de Supply Chain',
     },
+    pipelineStep: {
+      en: 'Python + SQL dedupe',
+      pt: 'Dedupe Python + SQL',
+    },
     before: {
       heading: { en: 'Manual spreadsheets & duplicated totals', pt: 'Planilhas manuais & totais duplicados' },
       summary: {
@@ -235,6 +240,10 @@ export const REFINERY_SCENARIOS: RefineryScenario[] = [
       en: 'Pulse — Grupo Mateus · Peak Traffic Reliability',
       pt: 'Pulse — Grupo Mateus · Estabilidade em Picos',
     },
+    pipelineStep: {
+      en: 'HAProxy + PgBouncer',
+      pt: 'HAProxy + PgBouncer',
+    },
     before: {
       heading: { en: 'Connection exhaustion during rush hours', pt: 'Esgotamento de conexões nos picos' },
       summary: {
@@ -281,6 +290,10 @@ export const REFINERY_SCENARIOS: RefineryScenario[] = [
     context: {
       en: 'Modern Data Stack · MongoDB → dbt → Metabase',
       pt: 'Modern Data Stack · MongoDB → dbt → Metabase',
+    },
+    pipelineStep: {
+      en: 'Airflow + dbt + MD5',
+      pt: 'Airflow + dbt + MD5',
     },
     before: {
       heading: { en: 'Nested JSON inflating revenue numbers', pt: 'JSON aninhado distorcendo faturamento' },
@@ -389,6 +402,12 @@ export const UI_COPY = {
     cleanTab: { en: 'After · Engineered', pt: 'Depois · Estruturado' },
     runPipeline: { en: 'Run pipeline →', pt: 'Rodar pipeline →' },
     inspectRaw: { en: 'Compare raw input', pt: 'Ver dado bruto' },
+    railRaw: { en: 'Raw', pt: 'Bruto' },
+    railClean: { en: 'Engineered', pt: 'Estruturado' },
+    runNow: { en: 'Run now →', pt: 'Rodar agora →' },
+    inspectRawShort: { en: 'Inspect raw', pt: 'Ver bruto' },
+    pauseDemo: { en: 'Pause pipeline demo', pt: 'Pausar demonstração do pipeline' },
+    playDemo: { en: 'Play pipeline demo', pt: 'Reproduzir demonstração do pipeline' },
   },
   dialog: {
     summaryTab: { en: 'Plain-Language Summary', pt: 'Visão Geral' },

@@ -808,6 +808,7 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
     window.setInterval(updateClock, 30000);
 
     // 2. Bilingual EN <-> PT toggle (instant — no motion on high-frequency switch)
+    let syncRefineryLang: (() => void) | undefined;
     const langButtons = document.querySelectorAll<HTMLButtonElement>('[data-set-lang]');
     function applyLang(lang: 'en' | 'pt') {
       root.lang = lang;
@@ -822,6 +823,7 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
       langButtons.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn.dataset.setLang === lang));
       });
+      syncRefineryLang?.();
     }
     applyLang(root.dataset.lang === 'pt' ? 'pt' : 'en');
     langButtons.forEach((btn) => {
@@ -873,65 +875,400 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
       });
     });
 
-    // 5. Interactive "Chaos -> Clarity" Data Refinery Hero Widget (opens on Before · Raw Mess)
+    // 5. Live Editorial Pipeline Data Refinery Hero Widget (auto-cycling, zero-CLS, WCAG 2.2.2)
     const refineryRoot = document.querySelector<HTMLElement>('.refinery');
-    const scenarioBtns = document.querySelectorAll<HTMLButtonElement>('[data-refinery-scenario]');
-    const scenarioPanels = document.querySelectorAll<HTMLElement>('[data-scenario-panel]');
-    const stateBtns = document.querySelectorAll<HTMLButtonElement>('[data-refinery-state]');
-    let currentRefineryState: 'before' | 'after' = 'before';
-    let refineTimer: number | undefined;
+    if (refineryRoot) {
+      const FIRST_BEFORE_MS = 2200;
+      const BEFORE_MS = 2600;
+      const RUN_SWAP_MS = 420;
+      const RUN_TOTAL_MS = 950;
+      const AFTER_MS = 4200;
 
-    function triggerRefineSweep() {
-      if (!refineryRoot || prefersReducedMotion()) return;
-      refineryRoot.classList.remove('is-refining');
-      // Force reflow so rapid re-triggers play cleanly
-      void refineryRoot.offsetWidth;
-      refineryRoot.classList.add('is-refining');
-      if (refineTimer) window.clearTimeout(refineTimer);
-      refineTimer = window.setTimeout(() => {
-        refineryRoot.classList.remove('is-refining');
-      }, 480);
-    }
+      const scenarioBtns = Array.from(
+        refineryRoot.querySelectorAll<HTMLButtonElement>('[data-refinery-scenario]'),
+      );
+      const scenarioPanels = Array.from(
+        refineryRoot.querySelectorAll<HTMLElement>('[data-scenario-panel]'),
+      );
+      const stepLabels = Array.from(
+        refineryRoot.querySelectorAll<HTMLElement>('[data-step-for]'),
+      );
+      const stateBtns = Array.from(
+        refineryRoot.querySelectorAll<HTMLButtonElement>('[data-refinery-state]'),
+      );
+      const toggleBtn = refineryRoot.querySelector<HTMLButtonElement>('[data-refinery-toggle]');
+      const scenarioIds = scenarioBtns.map((b) => b.dataset.refineryScenario || '');
 
-    function applyRefineryState(state: 'before' | 'after', animate = false) {
-      currentRefineryState = state;
-      stateBtns.forEach((b) => {
-        b.setAttribute('aria-pressed', String(b.dataset.refineryState === state));
-      });
-      document.querySelectorAll<HTMLElement>('[data-state-panel]').forEach((panel) => {
-        panel.hidden = panel.dataset.statePanel !== state;
-      });
-      if (animate && state === 'after') {
-        triggerRefineSweep();
+      let scenarioIdx = 0;
+      let phase: 'before' | 'running' | 'after' = 'before';
+      let currentViewState: 'before' | 'after' = 'before';
+      let isUserPaused = prefersReducedMotion();
+      let isHoverPaused = false;
+      let hoverOverride = false;
+      let isFocusPaused = false;
+      let isOffscreen = false;
+      let isDocHidden = document.hidden;
+      let pendingPauseAfterRun = false;
+      let continueAfterRun = true;
+
+      let phaseTimer: number | undefined;
+      let swapTimer: number | undefined;
+      let refineCleanupTimer: number | undefined;
+      let phaseStartTs = 0;
+      let phaseRemainingMs = FIRST_BEFORE_MS;
+
+      function clearPhaseTimer() {
+        if (phaseTimer !== undefined) {
+          window.clearTimeout(phaseTimer);
+          phaseTimer = undefined;
+        }
       }
-    }
 
-    scenarioBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.refineryScenario;
-        scenarioBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        scenarioPanels.forEach((p) => {
-          p.hidden = p.dataset.scenarioPanel !== id;
+      function clearRunTimers() {
+        if (swapTimer !== undefined) {
+          window.clearTimeout(swapTimer);
+          swapTimer = undefined;
+        }
+        if (refineCleanupTimer !== undefined) {
+          window.clearTimeout(refineCleanupTimer);
+          refineCleanupTimer = undefined;
+        }
+      }
+
+      function isEffectivelyPaused() {
+        return (
+          isUserPaused ||
+          (isHoverPaused && !hoverOverride) ||
+          isFocusPaused ||
+          isOffscreen ||
+          isDocHidden ||
+          prefersReducedMotion()
+        );
+      }
+
+      function updateToggleUi() {
+        const reduced = prefersReducedMotion();
+        const autoplayOn = !isUserPaused && !reduced;
+        const paused = isEffectivelyPaused();
+        refineryRoot.dataset.userPaused = String(isUserPaused);
+        refineryRoot.dataset.autoplay = autoplayOn ? 'on' : 'off';
+        refineryRoot.dataset.paused = String(paused);
+        if (toggleBtn) {
+          const lang = root.dataset.lang === 'pt' ? 'pt' : 'en';
+          const showPlay = isUserPaused || reduced;
+          const attr = showPlay
+            ? lang === 'pt'
+              ? toggleBtn.dataset.labelPlayPt
+              : toggleBtn.dataset.labelPlayEn
+            : lang === 'pt'
+              ? toggleBtn.dataset.labelPausePt
+              : toggleBtn.dataset.labelPauseEn;
+          if (attr) toggleBtn.setAttribute('aria-label', attr);
+        }
+      }
+      syncRefineryLang = updateToggleUi;
+
+      function restartTabProgress(totalMs: number) {
+        refineryRoot.style.setProperty('--cycle-ms', `${totalMs}ms`);
+        const activeBtn = scenarioBtns[scenarioIdx];
+        const bar = activeBtn?.querySelector<HTMLElement>('.refinery__tab-progress');
+        if (!bar) return;
+        bar.style.animation = 'none';
+        void bar.offsetWidth;
+        bar.style.animation = '';
+      }
+
+      function showScenario(idx: number, viewState: 'before' | 'after') {
+        scenarioIdx = (idx + scenarioIds.length) % scenarioIds.length;
+        currentViewState = viewState;
+        const activeId = scenarioIds[scenarioIdx];
+        refineryRoot.dataset.scenario = activeId;
+
+        scenarioBtns.forEach((b, i) => {
+          b.setAttribute('aria-pressed', String(i === scenarioIdx));
         });
-        applyRefineryState(currentRefineryState, false);
+
+        stepLabels.forEach((lbl) => {
+          lbl.hidden = lbl.dataset.stepFor !== activeId;
+        });
+
+        stateBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.refineryState === viewState));
+        });
+
+        scenarioPanels.forEach((panel) => {
+          const isMatch = panel.dataset.scenarioPanel === activeId;
+          panel.dataset.active = String(isMatch);
+          if (isMatch) {
+            panel.removeAttribute('aria-hidden');
+            panel.inert = false;
+          } else {
+            panel.setAttribute('aria-hidden', 'true');
+            panel.inert = true;
+          }
+
+          panel.querySelectorAll<HTMLElement>('[data-state-panel]').forEach((view) => {
+            const viewActive = view.dataset.statePanel === viewState;
+            view.dataset.active = String(viewActive);
+            if (isMatch && viewActive) {
+              view.removeAttribute('aria-hidden');
+              view.inert = false;
+            } else {
+              view.setAttribute('aria-hidden', 'true');
+              view.inert = true;
+            }
+          });
+        });
+      }
+
+      function schedulePhaseAdvance(ms: number, nextFn: () => void) {
+        clearPhaseTimer();
+        phaseStartTs = Date.now();
+        phaseRemainingMs = ms;
+        if (!isEffectivelyPaused()) {
+          phaseTimer = window.setTimeout(nextFn, ms);
+        }
+      }
+
+      function enterBefore(isInitial = false) {
+        clearPhaseTimer();
+        clearRunTimers();
+        pendingPauseAfterRun = false;
+        refineryRoot.classList.remove('is-refining');
+        phase = 'before';
+        refineryRoot.dataset.phase = 'before';
+        showScenario(scenarioIdx, 'before');
+
+        const beforeMs = isInitial ? FIRST_BEFORE_MS : BEFORE_MS;
+        const totalMs = beforeMs + RUN_TOTAL_MS + AFTER_MS;
+        updateToggleUi();
+        if (!isUserPaused && !prefersReducedMotion()) {
+          restartTabProgress(totalMs);
+        }
+        schedulePhaseAdvance(beforeMs, () => enterRunning(true));
+      }
+
+      function enterAfter(continueCycleAfter: boolean) {
+        clearPhaseTimer();
+        clearRunTimers();
+        refineryRoot.classList.remove('is-refining');
+        phase = 'after';
+        refineryRoot.dataset.phase = 'after';
+        showScenario(scenarioIdx, 'after');
+        updateToggleUi();
+
+        if (continueCycleAfter && !isUserPaused && !prefersReducedMotion()) {
+          schedulePhaseAdvance(AFTER_MS, () => {
+            scenarioIdx = (scenarioIdx + 1) % scenarioIds.length;
+            enterBefore(false);
+          });
+        } else {
+          phaseRemainingMs = AFTER_MS;
+        }
+      }
+
+      function enterRunning(continueCycle: boolean) {
+        clearPhaseTimer();
+        clearRunTimers();
+        continueAfterRun = continueCycle;
+        pendingPauseAfterRun = false;
+
+        if (prefersReducedMotion()) {
+          enterAfter(continueCycle);
+          return;
+        }
+
+        phase = 'running';
+        refineryRoot.dataset.phase = 'running';
+        showScenario(scenarioIdx, 'before');
+        // Restart rail/scan keyframes cleanly on re-trigger
+        refineryRoot.classList.remove('is-refining');
+        void refineryRoot.offsetWidth;
+        updateToggleUi();
+
+        swapTimer = window.setTimeout(() => {
+          showScenario(scenarioIdx, 'after');
+          refineryRoot.classList.add('is-refining');
+          refineCleanupTimer = window.setTimeout(() => {
+            refineryRoot.classList.remove('is-refining');
+            if (pendingPauseAfterRun || isEffectivelyPaused()) {
+              pendingPauseAfterRun = false;
+              enterAfter(false);
+              phaseRemainingMs = AFTER_MS;
+            } else {
+              enterAfter(continueAfterRun);
+            }
+          }, RUN_TOTAL_MS - RUN_SWAP_MS);
+        }, RUN_SWAP_MS);
+      }
+
+      function syncPauseState() {
+        const paused = isEffectivelyPaused();
+        updateToggleUi();
+
+        if (paused) {
+          if (phase === 'running') {
+            pendingPauseAfterRun = true;
+            return;
+          }
+          if (phaseTimer !== undefined) {
+            const elapsed = Date.now() - phaseStartTs;
+            phaseRemainingMs = Math.max(250, phaseRemainingMs - elapsed);
+            clearPhaseTimer();
+          }
+        } else {
+          if (phase === 'running') {
+            pendingPauseAfterRun = false;
+            return;
+          }
+          if (phaseTimer === undefined) {
+            if (phase === 'before') {
+              const waitMs = phaseRemainingMs > 0 ? phaseRemainingMs : BEFORE_MS;
+              schedulePhaseAdvance(waitMs, () => enterRunning(true));
+            } else if (phase === 'after') {
+              const waitMs = phaseRemainingMs > 0 ? phaseRemainingMs : AFTER_MS;
+              schedulePhaseAdvance(waitMs, () => {
+                scenarioIdx = (scenarioIdx + 1) % scenarioIds.length;
+                enterBefore(false);
+              });
+            }
+          }
+        }
+      }
+
+      // Hover, focus, offscreen & tab-visibility pause safeguards
+      refineryRoot.addEventListener('mouseenter', () => {
+        isHoverPaused = true;
+        syncPauseState();
       });
-    });
 
-    stateBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const next = btn.dataset.refineryState === 'before' ? 'before' : 'after';
-        const changedToAfter = currentRefineryState === 'before' && next === 'after';
-        applyRefineryState(next, changedToAfter);
+      refineryRoot.addEventListener('mouseleave', () => {
+        isHoverPaused = false;
+        hoverOverride = false;
+        syncPauseState();
       });
-    });
 
-    document.querySelectorAll<HTMLButtonElement>('[data-refinery-run]').forEach((btn) => {
-      btn.addEventListener('click', () => applyRefineryState('after', true));
-    });
+      refineryRoot.addEventListener('focusin', (e) => {
+        const target = e.target as HTMLElement | null;
+        if (target?.matches?.(':focus-visible')) {
+          isFocusPaused = true;
+          syncPauseState();
+        }
+      });
 
-    document.querySelectorAll<HTMLButtonElement>('[data-refinery-reset]').forEach((btn) => {
-      btn.addEventListener('click', () => applyRefineryState('before', false));
-    });
+      refineryRoot.addEventListener('focusout', (e) => {
+        const next = e.relatedTarget as Node | null;
+        if (!next || !refineryRoot.contains(next)) {
+          isFocusPaused = false;
+          syncPauseState();
+        }
+      });
+
+      if ('IntersectionObserver' in window) {
+        const refineryIo = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              isOffscreen = !entry.isIntersecting;
+            }
+            syncPauseState();
+          },
+          { threshold: 0.15 },
+        );
+        refineryIo.observe(refineryRoot);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        isDocHidden = document.hidden;
+        syncPauseState();
+      });
+
+      // Controls: WCAG 2.2.2 Pause/Play toggle
+      toggleBtn?.addEventListener('click', () => {
+        if (prefersReducedMotion()) return;
+        isUserPaused = !isUserPaused;
+        if (!isUserPaused) {
+          hoverOverride = true;
+          updateToggleUi();
+          if (phase === 'before') {
+            enterBefore(false);
+          } else if (phase === 'after') {
+            const waitMs = phaseRemainingMs > 0 ? phaseRemainingMs : AFTER_MS;
+            restartTabProgress(waitMs + BEFORE_MS);
+            schedulePhaseAdvance(waitMs, () => {
+              scenarioIdx = (scenarioIdx + 1) % scenarioIds.length;
+              enterBefore(false);
+            });
+          }
+        } else {
+          hoverOverride = false;
+          syncPauseState();
+        }
+      });
+
+      // Scenario tab buttons
+      scenarioBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          scenarioIdx = idx;
+          if (!isUserPaused && !prefersReducedMotion()) {
+            enterBefore(true);
+          } else {
+            clearPhaseTimer();
+            clearRunTimers();
+            refineryRoot.classList.remove('is-refining');
+            phase = currentViewState === 'after' ? 'after' : 'before';
+            refineryRoot.dataset.phase = phase;
+            showScenario(idx, currentViewState);
+            updateToggleUi();
+          }
+        });
+      });
+
+      // Rail "Raw" / "Engineered" manual state selection pauses autoplay immediately
+      stateBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.refineryState === 'before' ? 'before' : 'after';
+          isUserPaused = true;
+          hoverOverride = false;
+          clearPhaseTimer();
+          clearRunTimers();
+          refineryRoot.classList.remove('is-refining');
+          phase = next;
+          refineryRoot.dataset.phase = next;
+          showScenario(scenarioIdx, next);
+          updateToggleUi();
+        });
+      });
+
+      // Quiet footer "Inspect raw" link pauses autoplay and shows before
+      refineryRoot.querySelectorAll<HTMLButtonElement>('[data-refinery-reset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          isUserPaused = true;
+          hoverOverride = false;
+          clearPhaseTimer();
+          clearRunTimers();
+          refineryRoot.classList.remove('is-refining');
+          phase = 'before';
+          refineryRoot.dataset.phase = 'before';
+          showScenario(scenarioIdx, 'before');
+          updateToggleUi();
+        });
+      });
+
+      // Middle pipeline node & quiet footer "Run now ->" link trigger pipeline animation
+      refineryRoot
+        .querySelectorAll<HTMLButtonElement>('[data-refinery-run], [data-refinery-run-now]')
+        .forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!isUserPaused && !prefersReducedMotion()) {
+              restartTabProgress(RUN_TOTAL_MS + AFTER_MS);
+            }
+            enterRunning(!isUserPaused);
+          });
+        });
+
+      // Initial start (respects prefers-reduced-motion automatically)
+      enterBefore(true);
+    }
 
     // 6. Case Study Domain Filter
     const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');

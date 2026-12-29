@@ -2,7 +2,15 @@
 import { REFINERY_SCENARIOS, UI_COPY } from '../data/portfolio-content';
 ---
 
-<aside class="refinery" aria-label="Interactive before and after data transformation demo">
+<aside
+  class="refinery"
+  data-phase="before"
+  data-scenario={REFINERY_SCENARIOS[0].id}
+  data-autoplay="on"
+  data-user-paused="false"
+  data-paused="false"
+  aria-label="Automated before and after data pipeline demonstration"
+>
   <div class="refinery__topbar">
     <div class="refinery__tabs" role="group" aria-label="Real-world data scenarios">
       {REFINERY_SCENARIOS.map((sc, i) => (
@@ -15,131 +23,203 @@ import { REFINERY_SCENARIOS, UI_COPY } from '../data/portfolio-content';
           <span class="refinery__tab-num">{sc.index}</span>
           <span data-lang="en">{sc.tabLabel.en}</span>
           <span data-lang="pt" hidden>{sc.tabLabel.pt}</span>
+          <span class="refinery__tab-progress" aria-hidden="true"></span>
         </button>
       ))}
     </div>
   </div>
 
-  <div class="refinery__state-row">
-    <div class="refinery__switch" role="group" aria-label="Toggle raw input or clean output">
-      <button type="button" class="refinery__state-btn" data-refinery-state="before" aria-pressed="true">
+  <div class="refinery__rail">
+    <div class="refinery__pipeline" role="group" aria-label="Pipeline stages">
+      <button
+        type="button"
+        class="refinery__node refinery__node--raw"
+        data-refinery-state="before"
+        aria-pressed="true"
+      >
         <span class="state-dot state-dot--raw" aria-hidden="true"></span>
-        <span data-lang="en">{UI_COPY.buttons.rawTab.en}</span>
-        <span data-lang="pt" hidden>{UI_COPY.buttons.rawTab.pt}</span>
+        <span data-lang="en">{UI_COPY.buttons.railRaw.en}</span>
+        <span data-lang="pt" hidden>{UI_COPY.buttons.railRaw.pt}</span>
       </button>
-      <button type="button" class="refinery__state-btn" data-refinery-state="after" aria-pressed="false">
+
+      <span class="refinery__wire refinery__wire--1" aria-hidden="true">
+        <span class="refinery__pulse"></span>
+      </span>
+
+      <button
+        type="button"
+        class="refinery__node refinery__node--step"
+        data-refinery-run
+        title="Run pipeline animation"
+      >
+        <span class="state-dot state-dot--step" aria-hidden="true"></span>
+        {REFINERY_SCENARIOS.map((sc, i) => (
+          <span class="refinery__step-label" data-step-for={sc.id} hidden={i !== 0}>
+            <span data-lang="en">{sc.pipelineStep.en}</span>
+            <span data-lang="pt" hidden>{sc.pipelineStep.pt}</span>
+          </span>
+        ))}
+      </button>
+
+      <span class="refinery__wire refinery__wire--2" aria-hidden="true">
+        <span class="refinery__pulse"></span>
+      </span>
+
+      <button
+        type="button"
+        class="refinery__node refinery__node--clean"
+        data-refinery-state="after"
+        aria-pressed="false"
+      >
         <span class="state-dot state-dot--clean" aria-hidden="true"></span>
-        <span data-lang="en">{UI_COPY.buttons.cleanTab.en}</span>
-        <span data-lang="pt" hidden>{UI_COPY.buttons.cleanTab.pt}</span>
+        <span data-lang="en">{UI_COPY.buttons.railClean.en}</span>
+        <span data-lang="pt" hidden>{UI_COPY.buttons.railClean.pt}</span>
       </button>
     </div>
+
+    <button
+      type="button"
+      class="refinery__toggle"
+      data-refinery-toggle
+      aria-label={UI_COPY.buttons.pauseDemo.en}
+      data-label-pause-en={UI_COPY.buttons.pauseDemo.en}
+      data-label-pause-pt={UI_COPY.buttons.pauseDemo.pt}
+      data-label-play-en={UI_COPY.buttons.playDemo.en}
+      data-label-play-pt={UI_COPY.buttons.playDemo.pt}
+      title="Pause / Play"
+    >
+      <svg class="icon-pause" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+        <rect x="2" y="1.5" width="2.75" height="9" rx="0.6" />
+        <rect x="7.25" y="1.5" width="2.75" height="9" rx="0.6" />
+      </svg>
+      <svg class="icon-play" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+        <path d="M2.75 1.8a.6.6 0 0 1 .9-.52l6.6 4.2a.6.6 0 0 1 0 1.04l-6.6 4.2a.6.6 0 0 1-.9-.52V1.8Z" />
+      </svg>
+    </button>
   </div>
 
   <div class="refinery__body">
     <div class="refinery__scan" aria-hidden="true"></div>
+    <div class="refinery__veil" aria-hidden="true"></div>
 
-    {REFINERY_SCENARIOS.map((sc, i) => (
-      <div
-        class="refinery__scenario"
-        data-scenario-panel={sc.id}
-        hidden={i !== 0}
-      >
-        <p class="refinery__context">
-          <span data-lang="en">{sc.context.en}</span>
-          <span data-lang="pt" hidden>{sc.context.pt}</span>
-        </p>
-
-        <!-- BEFORE VIEW (Default initial state for stronger visual contrast) -->
-        <div class="refinery__view refinery__view--before" data-state-panel="before">
-          <h2 class="refinery__heading">
-            <span data-lang="en">{sc.before.heading.en}</span>
-            <span data-lang="pt" hidden>{sc.before.heading.pt}</span>
-          </h2>
-          <p class="refinery__summary">
-            <span data-lang="en">{sc.before.summary.en}</span>
-            <span data-lang="pt" hidden>{sc.before.summary.pt}</span>
+    <div class="refinery__stage">
+      {REFINERY_SCENARIOS.map((sc, i) => (
+        <div
+          class="refinery__scenario"
+          data-scenario-panel={sc.id}
+          data-active={i === 0 ? 'true' : 'false'}
+          aria-hidden={i !== 0 ? 'true' : undefined}
+          inert={i !== 0 ? true : undefined}
+        >
+          <p class="refinery__context">
+            <span data-lang="en">{sc.context.en}</span>
+            <span data-lang="pt" hidden>{sc.context.pt}</span>
           </p>
 
-          <div class="refinery__table-wrap">
-            <table class="refinery__table refinery__table--raw">
-              <caption class="visually-hidden">Unprocessed raw data sample for {sc.tabLabel.en}</caption>
-              <thead>
-                <tr>
-                  {sc.before.headers.map((h) => (
-                    <th scope="col">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {sc.before.rows.map((row) => (
-                  <tr>
-                    {row.map((cell, ci) => (
-                      <td class={ci === row.length - 1 ? 'cell-flag cell-flag--raw' : undefined}>{cell}</td>
+          <div class="refinery__views">
+            <!-- BEFORE VIEW -->
+            <div
+              class="refinery__view refinery__view--before"
+              data-state-panel="before"
+              data-active="true"
+            >
+              <h2 class="refinery__heading">
+                <span data-lang="en">{sc.before.heading.en}</span>
+                <span data-lang="pt" hidden>{sc.before.heading.pt}</span>
+              </h2>
+              <p class="refinery__summary">
+                <span data-lang="en">{sc.before.summary.en}</span>
+                <span data-lang="pt" hidden>{sc.before.summary.pt}</span>
+              </p>
+
+              <div class="refinery__table-wrap">
+                <table class="refinery__table refinery__table--raw">
+                  <caption class="visually-hidden">Unprocessed raw data sample for {sc.tabLabel.en}</caption>
+                  <thead>
+                    <tr>
+                      {sc.before.headers.map((h) => (
+                        <th scope="col">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sc.before.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, ci) => (
+                          <td class={ci === row.length - 1 ? 'cell-flag cell-flag--raw' : undefined}>{cell}</td>
+                        ))}
+                      </tr>
                     ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                  </tbody>
+                </table>
+              </div>
 
-          <div class="refinery__foot refinery__foot--raw">
-            <span class="refinery__foot-copy">
-              <span data-lang="en">{sc.before.footnote.en}</span>
-              <span data-lang="pt" hidden>{sc.before.footnote.pt}</span>
-            </span>
-            <button type="button" class="btn btn--primary btn--sm refinery__run-btn" data-refinery-run>
-              <span data-lang="en">{UI_COPY.buttons.runPipeline.en}</span>
-              <span data-lang="pt" hidden>{UI_COPY.buttons.runPipeline.pt}</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- AFTER VIEW -->
-        <div class="refinery__view refinery__view--after" data-state-panel="after" hidden>
-          <h2 class="refinery__heading">
-            <span data-lang="en">{sc.after.heading.en}</span>
-            <span data-lang="pt" hidden>{sc.after.heading.pt}</span>
-          </h2>
-          <p class="refinery__summary">
-            <span data-lang="en">{sc.after.summary.en}</span>
-            <span data-lang="pt" hidden>{sc.after.summary.pt}</span>
-          </p>
-
-          <div class="refinery__table-wrap">
-            <table class="refinery__table refinery__table--clean">
-              <caption class="visually-hidden">Cleaned engineered data output for {sc.tabLabel.en}</caption>
-              <thead>
-                <tr>
-                  {sc.after.headers.map((h) => (
-                    <th scope="col">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {sc.after.rows.map((row) => (
-                  <tr>
-                    {row.map((cell, ci) => (
-                      <td class={ci === row.length - 1 ? 'cell-flag cell-flag--clean' : undefined}>{cell}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div class="refinery__foot refinery__foot--clean">
-            <div class="refinery__foot-stack">
-              <strong>{sc.after.metricValue}</strong>
-              <span data-lang="en">{sc.after.footnote.en}</span>
-              <span data-lang="pt" hidden>{sc.after.footnote.pt}</span>
+              <div class="refinery__foot refinery__foot--raw">
+                <span class="refinery__foot-copy">
+                  <span data-lang="en">{sc.before.footnote.en}</span>
+                  <span data-lang="pt" hidden>{sc.before.footnote.pt}</span>
+                </span>
+                <button type="button" class="inline-link-btn refinery__run-link" data-refinery-run-now>
+                  <span data-lang="en">{UI_COPY.buttons.runNow.en}</span>
+                  <span data-lang="pt" hidden>{UI_COPY.buttons.runNow.pt}</span>
+                </button>
+              </div>
             </div>
-            <button type="button" class="inline-link-btn refinery__reset-btn" data-refinery-reset>
-              <span data-lang="en">{UI_COPY.buttons.inspectRaw.en}</span>
-              <span data-lang="pt" hidden>{UI_COPY.buttons.inspectRaw.pt}</span>
-            </button>
+
+            <!-- AFTER VIEW -->
+            <div
+              class="refinery__view refinery__view--after"
+              data-state-panel="after"
+              data-active="false"
+              aria-hidden="true"
+              inert
+            >
+              <h2 class="refinery__heading">
+                <span data-lang="en">{sc.after.heading.en}</span>
+                <span data-lang="pt" hidden>{sc.after.heading.pt}</span>
+              </h2>
+              <p class="refinery__summary">
+                <span data-lang="en">{sc.after.summary.en}</span>
+                <span data-lang="pt" hidden>{sc.after.summary.pt}</span>
+              </p>
+
+              <div class="refinery__table-wrap">
+                <table class="refinery__table refinery__table--clean">
+                  <caption class="visually-hidden">Cleaned engineered data output for {sc.tabLabel.en}</caption>
+                  <thead>
+                    <tr>
+                      {sc.after.headers.map((h) => (
+                        <th scope="col">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sc.after.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, ci) => (
+                          <td class={ci === row.length - 1 ? 'cell-flag cell-flag--clean' : undefined}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="refinery__foot refinery__foot--clean">
+                <div class="refinery__foot-stack">
+                  <strong>{sc.after.metricValue}</strong>
+                  <span data-lang="en">{sc.after.footnote.en}</span>
+                  <span data-lang="pt" hidden>{sc.after.footnote.pt}</span>
+                </div>
+                <button type="button" class="inline-link-btn refinery__reset-btn" data-refinery-reset>
+                  <span data-lang="en">{UI_COPY.buttons.inspectRawShort.en}</span>
+                  <span data-lang="pt" hidden>{UI_COPY.buttons.inspectRawShort.pt}</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    ))}
+      ))}
+    </div>
   </div>
 </aside>
