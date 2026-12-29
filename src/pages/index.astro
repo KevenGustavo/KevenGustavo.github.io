@@ -6,6 +6,7 @@ import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
 import CaseStudyDialog from '../components/CaseStudyDialog.astro';
 import githubSnapshot from '../data/github-snapshot.json';
 import portraitImg from '../assets/portrait.jpeg';
+import portraitHeroImg from '../assets/portrait-hero.jpeg';
 import ecommerceImg from '../assets/previews/ecommerce-metabase.png';
 import {
   PROFILE,
@@ -104,20 +105,27 @@ const filterKeys = ['all', 'mds', 'ha', 'cloud', 'fullstack'] as const;
           <div class="hero-copy hero-enter hero-enter--1">
             <div class="hero-meta">
               <Image
-                src={portraitImg}
-                width={76}
-                height={76}
+                src={portraitHeroImg}
+                width={120}
+                height={120}
                 alt="Keven Gomes"
                 class="hero-avatar"
                 loading="eager"
+                fetchpriority="high"
                 format="webp"
-                quality={85}
+                quality={88}
               />
-              <span class="hero-meta__text">
-                <span class="hero-meta__dot" aria-hidden="true"></span>
-                <span data-lang="en">{PROFILE.roleTitle.en} · {PROFILE.location.en} · English C1</span>
-                <span data-lang="pt" hidden>{PROFILE.roleTitle.pt} · {PROFILE.location.pt} · Inglês C1</span>
-              </span>
+              <div class="hero-meta__info">
+                <div class="hero-meta__role">
+                  <span class="hero-meta__dot" aria-hidden="true"></span>
+                  <span data-lang="en">{PROFILE.roleTitle.en}</span>
+                  <span data-lang="pt" hidden>{PROFILE.roleTitle.pt}</span>
+                </div>
+                <div class="hero-meta__sub">
+                  <span data-lang="en">São Luís, Brazil <span class="nowrap">(UTC-3)</span> · English C1</span>
+                  <span data-lang="pt" hidden>São Luís, Brasil <span class="nowrap">(UTC-3)</span> · Inglês C1</span>
+                </div>
+              </div>
             </div>
 
             <h1 id="main-heading" tabindex="-1" class="hero__title">

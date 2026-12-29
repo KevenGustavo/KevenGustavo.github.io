@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-29T14:33:48.127Z",
+  "syncedAt": "2026-12-29T15:10:02.531Z",
   "source": "github-rest-api",
   "profile": {
     "login": "KevenGustavo",
@@ -27,11 +27,11 @@
       "count": 2
     },
     {
-      "name": "Vue",
+      "name": "Astro",
       "count": 1
     },
     {
-      "name": "TSQL",
+      "name": "Vue",
       "count": 1
     }
   ],

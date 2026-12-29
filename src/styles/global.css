@@ -395,37 +395,60 @@ html[data-lang='pt'] [data-lang='en'] {
 .hero-meta {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  margin: 0 0 1.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-faint);
-  line-height: 1.45;
+  gap: 0.9rem;
+  margin: 0 0 1.4rem;
 }
 
 .hero-avatar {
-  inline-size: 38px;
-  block-size: 38px;
-  border-radius: 50%;
+  inline-size: 60px;
+  block-size: 60px;
+  border-radius: var(--radius-sm);
   object-fit: cover;
-  object-position: 50% 20%;
-  border: 1px solid var(--border-strong);
+  object-position: 50% 25%;
+  border: 1px solid light-dark(rgba(23, 22, 20, 0.24), rgba(239, 236, 228, 0.28));
+  box-shadow: light-dark(
+    0 1px 2px rgba(23, 22, 20, 0.08),
+    0 0 0 1px rgba(239, 236, 228, 0.08)
+  );
   flex-shrink: 0;
 }
 
-.hero-meta__text {
+.hero-meta__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-inline-size: 0;
+}
+
+.hero-meta__role {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.hero-meta__sub {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-faint);
+  line-height: 1.4;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .hero-meta__dot {
-  inline-size: 6px;
-  block-size: 6px;
+  inline-size: 7px;
+  block-size: 7px;
   border-radius: 50%;
   background: var(--pine);
   flex-shrink: 0;
-  transform: translateY(-1px);
 }
 
 .hero__title {
@@ -2021,7 +2044,7 @@ dialog.case-sheet[open]:where(:not([data-closing])) {
   border-radius: var(--radius-sm);
   object-fit: cover;
   object-position: 50% 18%;
-  border: 1px solid var(--border-strong);
+  border: 1px solid light-dark(rgba(23, 22, 20, 0.24), rgba(239, 236, 228, 0.28));
   margin-block-end: 0.5rem;
 }
 
@@ -2274,6 +2297,11 @@ dialog.case-sheet[open]:where(:not([data-closing])) {
 }
 
 @media (max-width: 720px) {
+  .hero-avatar {
+    inline-size: 56px;
+    block-size: 56px;
+  }
+
   .nav-links,
   .clock-pill,
   .blueprint__connector {
